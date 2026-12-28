@@ -61,7 +61,7 @@ The cloud resource provisioning takes a while. Use this time to study the config
 Click on the file names below to show the contents. It is the configuration file that the Infralib Agent "run" command was started with.
 > $ cat ~/iac/config.yaml
 
-Currently it has only one source - all the modules will originate from the Infralib release packages in `oci://public.ecr.aws/entigolabs/entigo-infralib-release`.
+Currently it has only one source - all the modules will originate from <https://github.com/entigolabs/entigo-infralib>.
 
 This Infralib Agent configuration has three steps - **net, infra and apps**. The amount of steps and how they are named is up to the user to decide. However this is a commonly used configuration.
 
