@@ -8,7 +8,7 @@ Create a Security Group that is specific to this environment using a regular "tf
 
 Some values will be taken from the **"net"** steps **"vpc"** modules output with the help of the **".output"** variable.
 
-> $ cat ../3/securitygroups.tf
+> $ cat ~/3/securitygroups.tf
 
 The Infralib Agent templates can also be used inside of the included files, not only in the config file itself.
 
@@ -61,7 +61,7 @@ Add a new source that contains an Infralib database module. Using Infralib modul
 
 The creation of a "ClusterSecretStore" for the k8s/external-secrets module is also enabled. This will enable applications to access any secret in AWS SM using "ExternalSecrets".
 
-> $ diff ../iac/config.yaml ../3/config_il.yaml
+> $ diff ~/iac/config.yaml ~/3/config_il.yaml
 
 Copy the updated configuration and remove the "securitygroups.tf" file.
 > $ cp ../3/config_il.yaml ./config.yaml

@@ -7,7 +7,7 @@ Infralib is intended for infrastructure management, not end user applications. B
 
 Add a new application that is present in the <https://github.com/martivo/entigo-infralib-training> source.
 
-> $ diff ../3/config_il.yaml ../4/config_app.yaml
+> $ diff ~/3/config_il.yaml ~/4/config_app.yaml
 
 Copy the updated configuration.
 > $ cp ../4/config_app.yaml ./config.yaml
@@ -67,7 +67,7 @@ Update the training application to the latest version. The newest version comes 
 
 Remove the version lock from the source to enable update to a newer version.
 
-> $ diff ../4/config_app.yaml ../4/config_updates.yaml
+> $ diff ~/4/config_app.yaml ~/4/config_updates.yaml
 
 Copy the updated configuration and use the Infralib Agent **"update"** command.
 > $ cp ../4/config_updates.yaml ./config.yaml

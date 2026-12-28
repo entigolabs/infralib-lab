@@ -96,7 +96,7 @@ The console should display a similar log and the command will stay running for a
 The cloud resource provisioning takes a while. Use this time to study the configuration and observe the operation of the Infralib Agent.
 
 Click on the file names below to show the contents. It is the configuration file that the Infralib Agent "run" command was started with.
-> $ cat ../iac/config.yaml
+> $ cat ~/iac/config.yaml
 
 Currently it has only one source - the OCI packages of the Infralib releases. All the modules originate from it; they are developed in <https://github.com/entigolabs/entigo-infralib>.
 
@@ -113,8 +113,8 @@ The "aws/route53" module is named as "dns". It creates a public DNS zone using r
 The "dns" and "vpc" configurations are placed in separate files to make the configuration easier to read and manage. 
 
 
-> $ cat ../iac/config/net/main.yaml
-> $ cat ../iac/config/net/dns.yaml
+> $ cat ~/iac/config/net/main.yaml
+> $ cat ~/iac/config/net/dns.yaml
 
 The "aws/ecr-proxy" module is named as "ecr-proxy". It creates AWS ECR Pull through Cache for public container image registries, such as Quay and Docker Hub.
 
@@ -127,7 +127,7 @@ This enables Terraform to communicate with the resources in the private subnets 
 The "aws/eks" module will provision a Kubernetes cluster with nodegroups. 
 
 The "eks" configuration is placed in a separate file.
-> $ cat ../iac/config/infra/eks.yaml
+> $ cat ~/iac/config/infra/eks.yaml
 
 
 For the lab purpose the cluster is made available on the public network - the **eks\_cluster\_public: true** boolean changes it from the default value of false.
