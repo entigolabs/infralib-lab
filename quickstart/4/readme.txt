@@ -7,13 +7,13 @@ Infralib is intended for infrastructure management, not end user applications. B
 
 Add a new application that is present in the <https://github.com/martivo/entigo-infralib-training> source.
 
-> $ diff ~/3/config_il.yaml ~/4/config_app.yaml
+> $ diff ../3/config_il.yaml ../4/config_app.yaml
 
 Copy the updated configuration.
 > $ cp ../4/config_app.yaml ./config.yaml
 
 Run the Infralib Agent.
-> $ docker run -it --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent run  -c /conf/config.yaml
+> $ docker run -it --pull always --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent run  -c /conf/config.yaml
 
 While the pipeline runs You can observe the application creation in ArgoCD. 
 
@@ -32,7 +32,7 @@ Finally the object becomes healthy and the pipeline finishes.
 ![argocd_healthy.png](argocd_healthy.png)
 
 
-Use the aws cli to copy the generated code into the lab server.
+Use the aws cli to copy the generated code to your workstation.
 
 > $ aws s3 cp --recursive --exclude '*/.terraform/*' s3://dev-$AWS_ACCOUNT-$AWS_REGION/steps ./quickstart_s3_4
 
@@ -67,12 +67,12 @@ Update the training application to the latest version. The newest version comes 
 
 Remove the version lock from the source to enable update to a newer version.
 
-> $ diff ~/4/config_app.yaml ~/4/config_updates.yaml
+> $ diff ../4/config_app.yaml ../4/config_updates.yaml
 
 Copy the updated configuration and use the Infralib Agent **"update"** command.
 > $ cp ../4/config_updates.yaml ./config.yaml
 
-> $ docker run -it --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent update -c /conf/config.yaml
+> $ docker run -it --pull always --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent update -c /conf/config.yaml
 
 The "dev-infra" and "dev-net" step will only run once to make sure the code is in sync with the infrastructure. Later version changes of this update do not run the pipeline since the "aws/mariadb" modules checksum does not change.
 

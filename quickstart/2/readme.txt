@@ -1,6 +1,6 @@
 #Infralib - Bootstrap to the Cloud
 
-Run the Infrlaib Agent on the managed services of the cloud.
+Run the Infralib Agent on the managed services of the cloud.
 
 ### 1) Bootstrap the Infralib Agent
 
@@ -12,7 +12,7 @@ Bootstrap the Infralib Agent itself into the cloud so it can be used without a w
 
 Use the **"bootstrap"** command instead of the **"run"** command.
 
-> $ docker run -it --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent bootstrap  -c /conf/config.yaml
+> $ docker run -it --pull always --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent bootstrap  -c /conf/config.yaml
 
 The bootstrap also starts the "run" command of the Infralib Agent in the cloud.
 
@@ -20,7 +20,7 @@ Now it is possible to run the pipelines and the Infralib Agent using only the cl
 
 ![agent_bootstrap.png](agent_bootstrap.png)
 
-The Infralib Agent log can be observed from the **"agent-run"** pipeline by clicking the "AWS CodeBuild" of the "AgentRun" stage. Please notice that now the steps are executed in parallel not sequentally, making the Infralib Agent run command faster.
+The Infralib Agent log can be observed from the **"agent-run"** pipeline by clicking the "AWS CodeBuild" of the "AgentRun" stage. Please notice that now the steps are executed in parallel not sequentially, making the Infralib Agent run command faster.
 
 ![agent_bootstrap_done.png](agent_bootstrap_done.png)
 
