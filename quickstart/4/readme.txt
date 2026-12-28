@@ -13,7 +13,7 @@ Copy the updated configuration.
 > $ cp ../4/config_app.yaml ./config.yaml
 
 Run the Infralib Agent.
-> $ docker run -it --pull always --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent run  -c /conf/config.yaml
+> $ docker run -it --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent run  -c /conf/config.yaml
 
 While the pipeline runs You can observe the application creation in ArgoCD. 
 
@@ -72,7 +72,7 @@ Remove the version lock from the source to enable update to a newer version.
 Copy the updated configuration and use the Infralib Agent **"update"** command.
 > $ cp ../4/config_updates.yaml ./config.yaml
 
-> $ docker run -it --pull always --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent update -c /conf/config.yaml
+> $ docker run -it --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent update -c /conf/config.yaml
 
 The "dev-infra" and "dev-net" step will only run once to make sure the code is in sync with the infrastructure. Later version changes of this update do not run the pipeline since the "aws/mariadb" modules checksum does not change.
 

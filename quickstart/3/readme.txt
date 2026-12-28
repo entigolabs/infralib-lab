@@ -42,7 +42,7 @@ Copy the Terraform code to the **"include"** folder of the "infra" step.
 > $ cp ../3/securitygroups.tf ./config/infra/include/
 
 Run the infralib agent.
-> $ docker run -it --pull always --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent run  -c /conf/config.yaml
+> $ docker run -it --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent run  -c /conf/config.yaml
 
 The "dev-infra" pipeline will now contain the custom Terraform code that was added and the Infralib Agent will approve the changes since we only add resources.
 
@@ -68,7 +68,7 @@ Copy the updated configuration and remove the "securitygroups.tf" file.
 > $ rm ./config/infra/include/securitygroups.tf
 
 Run the infralib agent.
-> $ docker run -it --pull always --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent run  -c /conf/config.yaml
+> $ docker run -it --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent run  -c /conf/config.yaml
 
 
 **The "securitygroups.tf" file was removed.** This causes resource deletion and as a result the Infralib Agent will **NOT** automatically approve the "dev-infra" pipeline. 

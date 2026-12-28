@@ -12,7 +12,7 @@ Bootstrap the Infralib Agent itself into the cloud so it can be used without a w
 
 Use the **"bootstrap"** command instead of the **"run"** command.
 
-> $ docker run -it --pull always --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent bootstrap  -c /conf/config.yaml
+> $ docker run -it --rm -v "$(pwd)":"/conf" -e AWS_ACCESS_KEY_ID -e AWS_SECRET_ACCESS_KEY -e AWS_REGION -e AWS_SESSION_TOKEN entigolabs/entigo-infralib-agent ei-agent bootstrap  -c /conf/config.yaml
 
 The bootstrap also starts the "run" command of the Infralib Agent in the cloud.
 
