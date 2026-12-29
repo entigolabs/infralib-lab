@@ -32,7 +32,7 @@ Finally the object becomes healthy and the pipeline finishes.
 ![argocd_healthy.png](argocd_healthy.png)
 
 
-Use the aws cli to copy the generated code into the lab server.
+Use the aws cli to copy the generated code to your workstation.
 
 > $ aws s3 cp --recursive --exclude '*/.terraform/*' s3://dev-$AWS_ACCOUNT-$AWS_REGION/steps ./quickstart_s3_4
 

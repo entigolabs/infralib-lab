@@ -12,6 +12,12 @@ AWS CLI  <https://docs.aws.amazon.com/cli/latest/userguide/getting-started-insta
 
 docker <https://docs.docker.com/engine/install/>
 
+git <https://git-scm.com/downloads>
+
+jq <https://jqlang.org/download/>
+
+perl (present on most Linux and macOS systems)
+
 ![requirements.png](requirements.png)
 
 You will also need an AWS Account with Administrator privileges. We recommend using an empty account with no other resources in it to avoid any unintentional consequences.
@@ -92,7 +98,7 @@ The cloud resource provisioning takes a while. Use this time to study the config
 Click on the file names below to show the contents. It is the configuration file that the Infralib Agent "run" command was started with.
 > $ cat ~/iac/config.yaml
 
-Currently it has only one source - all the modules will originate from <https://github.com/entigolabs/entigo-infralib>.
+Currently it has only one source - the OCI packages of the Infralib releases. All the modules originate from it; they are developed in <https://github.com/entigolabs/entigo-infralib>.
 
 This Infralib Agent configuration has three steps - **net, infra and apps**. The amount of steps and how they are named is up to the user to decide. However this is a commonly used configuration.
 
@@ -110,11 +116,11 @@ The "dns" and "vpc" configurations are placed in separate files to make the conf
 > $ cat ~/iac/config/net/main.yaml
 > $ cat ~/iac/config/net/dns.yaml
 
-The "aws/ecr-proxy" module is named as "ecr-proxy". It creates AWS ECR Pull through Cache for public container image registires, such as Quay and Docker Hub.
+The "aws/ecr-proxy" module is named as "ecr-proxy". It creates AWS ECR Pull through Cache for public container image registries, such as Quay and Docker Hub.
 
 **Step: infra**
 
-This step is running in the private subnet that we created in the "net" step due to the "**vps.attach**" configuration. 
+This step is running in the private subnet that we created in the "net" step due to the "**vpc.attach**" configuration. 
 
 This enables Terraform to communicate with the resources in the private subnets - even when the Infralib Agent is run externally.
 

@@ -20,7 +20,7 @@ The "{{ .output.**net.main**.vpc\_id }}" and "{{ .output.**net.main**.public\_su
 
 Infralib modules can define their expected inputs as part of the module code. 
 
-Users do not not have to configure these inputs unless they want to - avoiding mistakes and saving time. 
+Users do not have to configure these inputs unless they want to - avoiding mistakes and saving time. 
 
 This is why the "aws/eks" module did not have to configure a "vpc\_id" or "public\_subnets" input in the configuration. But the generated infrastructure code in "main.tf" does contain the inputs with correct values.
 
@@ -30,7 +30,7 @@ The **".toutput"** template works even when the step names or module names are c
 
 **The module that is creating the outputs can originate from another source or be entirely replaced as long as it provides the same output parameters.**
 
-The **".touput"** does not work when a module is called multiple times. Then all the inputs have to be configured using **".output"**.
+The **".toutput"** does not work when a module is called multiple times. Then all the inputs have to be configured using **".output"**.
 
 ![agent_4.png](agent_4.png)
 
@@ -91,7 +91,7 @@ Approve the pipeline.
 
 ![code_pipeline_approve.png](code_pipeline_approve.png)
 
-The Gitlab pipeline will finish once the "dev-infra" step Apply stage finishes.
+The Infralib Agent "run" command will finish once the "dev-infra" step Apply stage finishes.
 
 ![gitlab_done.png](gitlab_done.png)
 
@@ -104,7 +104,7 @@ Secrets Manager <https://console.aws.amazon.com/secretsmanager/listsecrets>
 
 Security Group (**"dev-developers"**) <https://console.aws.amazon.com/ec2/home#SecurityGroups:>
 
-Use the aws cli to copy the generated code into the lab server.
+Use the aws cli to copy the generated code to your workstation.
 
 > $ aws s3 cp --recursive --exclude '*/.terraform/*' s3://dev-$AWS_ACCOUNT-$AWS_REGION/steps ./quickstart_s3_3
 
