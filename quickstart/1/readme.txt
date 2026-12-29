@@ -283,8 +283,8 @@ The created role and policy can be seen in the AWS Console under IAM and roles. 
 
 ![dev_iam.png](dev_iam.png)
 
-To dig deeper into Infralib and Infralib Agent continue to "Bootstrap". <https://infralib-quickstart.dev.entigo.dev/2>
+To dig deeper into Infralib and Infralib Agent continue to ["Bootstrap"](../2/).
 
-Or go to "Cleanup / Uninstall". <https://infralib-quickstart.dev.entigo.dev/5>
+Or go to ["Cleanup / Uninstall"](../5/).
 
 

@@ -89,4 +89,4 @@ After the update is finished try to use the application and add advertisements w
 
 ![app_image_upload.png](app_image_upload.png)
 
-Proceed to "Cleanup / Uninstall". <https://infralib-quickstart.dev.entigo.dev/5>
+Proceed to ["Cleanup / Uninstall"](../5/).
