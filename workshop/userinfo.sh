@@ -21,7 +21,7 @@ echo "AWS_REGION=$AWS_REGION"
 echo "AWS_ACCESS_KEY_ID=$AWS_ACCESS_KEY_ID"
 echo "AWS_SECRET_ACCESS_KEY=$AWS_SECRET_ACCESS_KEY"
 echo "AWS_ROUTE53_PARENT_ZONE=$AWS_ROUTE53_PARENT_ZONE"
-echo "Follow the guide at https://infralib-quickstart.dev.entigo.dev/1"
+echo "Follow the guide at https://infralib-quickstart.app.entigo.com/1"
 echo "========================================"
 else
     echo "AWS credentials file not found at $HOME/aws-credentials"

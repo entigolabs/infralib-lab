@@ -111,7 +111,7 @@ Use the aws cli to copy the generated code to your workstation.
 The module "database" has been added to the "main.tf" file with the inputs filled. **Only "allocated_storage: 21" was configured in the Infralib Agent configuration.**
 > $ cat ./quickstart_s3_3/dev-infra/main.tf
 
-To dig deeper into Infralib and Infralib Agent continue to "Updates". <https://infralib-quickstart.dev.entigo.dev/4>
+To dig deeper into Infralib and Infralib Agent continue to "Updates". <https://infralib-quickstart.app.entigo.com/4>
 
-The weak can give up and go to "Cleanup / Uninstall". <https://infralib-quickstart.dev.entigo.dev/5>
+The weak can give up and go to "Cleanup / Uninstall". <https://infralib-quickstart.app.entigo.com/5>
 
