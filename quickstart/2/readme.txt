@@ -31,6 +31,6 @@ The **"config"** folder and file are also synced to the Object Storage bucket. T
 ![s3_files.png](s3_files.png)
 
 
-To dig deeper into Infralib and Infralib Agent continue to "Dependency injection, Custom code and Change management". <https://infralib-quickstart.app.entigo.com/3>
+To dig deeper into Infralib and Infralib Agent continue to ["Dependency injection, Custom code and Change management"](../3/).
 
-The weak can give up and go to "Cleanup / Uninstall". <https://infralib-quickstart.app.entigo.com/5>
+The weak can give up and go to ["Cleanup / Uninstall"](../5/).
